@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Día del Niño! · Casa Grageda Juares</title>
+<meta name="description" content="Invitación al Día del Niño en casa de Cintia Grageda Juares">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0a0118;
+    --bg-panel:#160b30;
+    --pink:#ff2fb0;
+    --cyan:#05f2f2;
+    --yellow:#fff200;
+    --lime:#7cff00;
+    --text-soft:#efe6ff;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg-deep);
+    color:var(--text-soft);
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ---------- fondo animado ---------- */
+  #sky{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(255,47,176,0.18), transparent 55%),
+      radial-gradient(ellipse at 80% 25%, rgba(5,242,242,0.16), transparent 55%),
+      radial-gradient(ellipse at 50% 90%, rgba(124,255,0,0.10), transparent 60%),
+      var(--bg-deep);
+  }
+  .spark{
+    position:fixed;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:0;
+    opacity:.8;
+    animation:drift linear infinite;
+  }
+  @keyframes drift{
+    0%{ transform:translateY(0) translateX(0); opacity:0;}
+    10%{opacity:.9;}
+    90%{opacity:.9;}
+    100%{ transform:translateY(-110vh) translateX(20px); opacity:0;}
+  }
+
+  .wrap{
+    position:relative;
+    z-index:2;
+    max-width:520px;
+    margin:0 auto;
+    padding:44px 20px 60px;
+    text-align:center;
+  }
+
+  /* ---------- marquee neón ---------- */
+  .eyebrow{
+    font-family:'Permanent Marker', cursive;
+    color:var(--yellow);
+    letter-spacing:2px;
+    font-size:15px;
+    text-shadow:0 0 8px rgba(255,242,0,.7);
+    margin:0 0 6px;
+  }
+  h1{
+    font-family:'Bungee', sans-serif;
+    font-size:clamp(42px, 13vw, 68px);
+    line-height:0.95;
+    margin:0;
+    letter-spacing:1px;
+    color:#fff;
+  }
+  .neon-pink{
+    color:var(--pink);
+    text-shadow:
+      0 0 6px var(--pink),
+      0 0 16px var(--pink),
+      0 0 40px rgba(255,47,176,.6);
+    animation:flicker 3.6s infinite;
+  }
+  .neon-cyan{
+    color:var(--cyan);
+    text-shadow:
+      0 0 6px var(--cyan),
+      0 0 16px var(--cyan),
+      0 0 40px rgba(5,242,242,.6);
+    animation:flicker 3.6s infinite .4s;
+    display:block;
+  }
+  @keyframes flicker{
+    0%,19%,21%,23%,54%,56%,100%{ opacity:1; }
+    20%,22%,55%{ opacity:.35; }
+  }
+
+  .tagline{
+    margin:18px auto 0;
+    max-width:340px;
+    font-size:15px;
+    color:#cfc0ff;
+  }
+
+  /* ---------- placa del sheriff (elemento firma) ---------- */
+  .badge-stage{
+    margin:38px auto 8px;
+    width:210px;
+    height:210px;
+    position:relative;
+  }
+  .badge-glow{
+    position:absolute;
+    inset:-30px;
+    background:radial-gradient(circle, rgba(124,255,0,.35), transparent 65%);
+    filter:blur(4px);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); opacity:.7;}
+    50%{ transform:scale(1.12); opacity:1;}
+  }
+  .badge{
+    position:absolute;
+    inset:0;
+    animation:spin 22s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .badge svg{ width:100%; height:100%; overflow:visible; }
+  .badge-core{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    animation:none;
+  }
+  .badge-core .hora{
+    font-family:'Bungee', sans-serif;
+    font-size:30px;
+    color:var(--yellow);
+    text-shadow:0 0 10px rgba(255,242,0,.8);
+    line-height:1;
+  }
+  .badge-core .hrs{
+    font-size:11px;
+    letter-spacing:3px;
+    color:var(--lime);
+    margin-top:4px;
+  }
+  .badge-caption{
+    font-family:'Permanent Marker', cursive;
+    font-size:13px;
+    color:var(--lime);
+    letter-spacing:1px;
+    margin-top:6px;
+    text-shadow:0 0 6px rgba(124,255,0,.6);
+  }
+
+  /* ---------- tarjeta de detalles ---------- */
+  .card{
+    margin-top:34px;
+    background:linear-gradient(180deg, var(--bg-panel), #0f0724);
+    border:2px solid transparent;
+    border-image:linear-gradient(120deg, var(--pink), var(--cyan), var(--yellow)) 1;
+    border-radius:18px;
+    padding:26px 22px;
+    box-shadow:0 0 30px rgba(255,47,176,.12), inset 0 0 40px rgba(5,242,242,.05);
+    text-align:left;
+  }
+  .row{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    padding:12px 0;
+    border-bottom:1px dashed rgba(255,255,255,.12);
+  }
+  .row:last-child{ border-bottom:none; }
+  .row .ico{ font-size:22px; line-height:1.4; }
+  .row .label{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    color:var(--cyan);
+    margin:0 0 2px;
+  }
+  .row .value{
+    font-size:16px;
+    font-weight:600;
+    margin:0;
+    color:#fff;
+  }
+  .row .value small{
+    display:block;
+    font-weight:400;
+    font-size:13px;
+    color:#cfc0ff;
+    margin-top:2px;
+  }
+
+  /* ---------- countdown ---------- */
+  .count-label{
+    margin:34px 0 14px;
+    font-family:'Permanent Marker', cursive;
+    color:var(--pink);
+    text-shadow:0 0 8px rgba(255,47,176,.6);
+    font-size:14px;
+    letter-spacing:1px;
+  }
+  .countdown{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+  }
+  .cbox{
+    background:var(--bg-panel);
+    border:1px solid rgba(5,242,242,.4);
+    border-radius:12px;
+    padding:12px 6px;
+    width:66px;
+    box-shadow:0 0 14px rgba(5,242,242,.15);
+  }
+  .cbox .num{
+    font-family:'Bungee', sans-serif;
+    font-size:24px;
+    color:var(--cyan);
+    text-shadow:0 0 8px rgba(5,242,242,.7);
+  }
+  .cbox .unit{
+    font-size:10px;
+    letter-spacing:1px;
+    color:#cfc0ff;
+    text-transform:uppercase;
+    margin-top:4px;
+  }
+
+  /* ---------- botón mapa ---------- */
+  .btn-map{
+    display:inline-block;
+    margin-top:30px;
+    padding:14px 30px;
+    border-radius:40px;
+    background:linear-gradient(90deg, var(--pink), var(--cyan));
+    color:#0a0118;
+    font-weight:800;
+    text-decoration:none;
+    letter-spacing:.5px;
+    font-size:14px;
+    box-shadow:0 0 24px rgba(255,47,176,.45);
+    transition:transform .2s ease;
+  }
+  .btn-map:active{ transform:scale(.96); }
+
+  footer{
+    margin-top:40px;
+    font-size:13px;
+    color:#9f8fc9;
+  }
+  footer .fun{
+    font-family:'Permanent Marker', cursive;
+    color:var(--yellow);
+    font-size:15px;
+    display:block;
+    margin-bottom:6px;
+    text-shadow:0 0 6px rgba(255,242,0,.5);
+  }
+
+  .balloon{
+    position:fixed;
+    bottom:-80px;
+    font-size:30px;
+    z-index:1;
+    animation:rise linear infinite;
+    opacity:.9;
+  }
+  @keyframes rise{
+    0%{ transform:translateY(0) rotate(-4deg); }
+    50%{ transform:translateY(-55vh) rotate(4deg); }
+    100%{ transform:translateY(-115vh) rotate(-4deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="sky"></div>
+<div id="balloons"></div>
+<div id="sparks"></div>
+
+<div class="wrap">
+  <p class="eyebrow">★ EDICTO OFICIAL DE DIVERSIÓN ★</p>
+  <h1>
+    <span class="neon-pink">DÍA DEL</span>
+    <span class="neon-cyan">NIÑO</span>
+  </h1>
+  <p class="tagline">La tradición de siempre, ahora con luces de neón. Se convoca a todos los niños y niñas de la familia a la fiesta más esperada del año.</p>
+
+  <div class="badge-stage">
+    <div class="badge-glow"></div>
+    <div class="badge">
+      <svg viewBox="0 0 200 200">
+        <polygon points="100,6 122,70 190,70 135,110 156,178 100,138 44,178 65,110 10,70 78,70"
+          fill="none" stroke="#7cff00" stroke-width="4"
+          style="filter:drop-shadow(0 0 6px #7cff00);"/>
+      </svg>
+    </div>
+    <div class="badge-core">
+      <div class="hora">18:00</div>
+      <div class="hrs">HORAS</div>
+    </div>
+  </div>
+  <p class="badge-caption">PLACA OFICIAL · CASA GRAGEDA JUÁREZ</p>
+
+  <div class="card">
+    <div class="row">
+      <div class="ico">📅</div>
+      <div>
+        <p class="label">Fecha</p>
+        <p class="value">Domingo 16 de agosto, 2026</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="ico">🕕</div>
+      <div>
+        <p class="label">Hora</p>
+        <p class="value">18:00 hrs<small>Puntualidad de sheriff, por favor</small></p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="ico">📍</div>
+      <div>
+        <p class="label">Lugar</p>
+        <p class="value">Casa de la esposa del Sheriff, Cintia Grageda Juares
+          <small>← Reemplaza esta línea con la dirección exacta</small>
+        </p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="ico">👮‍♀️</div>
+      <div>
+        <p class="label">Anfitriona</p>
+        <p class="value">Cintia Grageda Juares<small>La hermana mayor, esposa del Sheriff</small></p>
+      </div>
+    </div>
+  </div>
+
+  <p class="count-label">◤ FALTAN ◢</p>
+  <div class="countdown">
+    <div class="cbox"><div class="num" id="dd">00</div><div class="unit">días</div></div>
+    <div class="cbox"><div class="num" id="hh">00</div><div class="unit">hrs</div></div>
+    <div class="cbox"><div class="num" id="mm">00</div><div class="unit">min</div></div>
+    <div class="cbox"><div class="num" id="ss">00</div><div class="unit">seg</div></div>
+  </div>
+
+  <a class="btn-map" id="mapBtn" href="#" target="_blank" rel="noopener">📍 Cómo llegar</a>
+
+  <footer>
+    <span class="fun">¡Esta noche mandan los más chiquitos! 🎈</span>
+    Trae tu mejor actitud de fiesta. Nos vemos ahí.
+  </footer>
+</div>
+
+<script>
+  // ----- cuenta regresiva -----
+  const target = new Date("2026-08-16T18:00:00");
+  const el = { d: document.getElementById('dd'), h: document.getElementById('hh'), m: document.getElementById('mm'), s: document.getElementById('ss') };
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    const diff = target - new Date();
+    if(diff <= 0){
+      el.d.textContent = el.h.textContent = el.m.textContent = el.s.textContent = '00';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    el.d.textContent = pad(d); el.h.textContent = pad(h); el.m.textContent = pad(m); el.s.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ----- link de mapa: edita la dirección aquí -----
+  const direccion = "Casa de la esposa del Sheriff, Cintia Grageda Juares"; // <-- reemplaza por la dirección real
+  document.getElementById('mapBtn').href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(direccion);
+
+  // ----- globos flotando -----
+  const globos = ['🎈','🎈','🎈','🎉','⭐'];
+  const balloonsWrap = document.getElementById('balloons');
+  for(let i=0;i<9;i++){
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.textContent = globos[Math.floor(Math.random()*globos.length)];
+    b.style.left = (Math.random()*100) + 'vw';
+    b.style.animationDuration = (10 + Math.random()*8) + 's';
+    b.style.animationDelay = (Math.random()*10) + 's';
+    b.style.fontSize = (22 + Math.random()*18) + 'px';
+    balloonsWrap.appendChild(b);
+  }
+
+  // ----- chispas de fondo -----
+  const colors = ['#ff2fb0','#05f2f2','#fff200','#7cff00'];
+  const sparksWrap = document.getElementById('sparks');
+  for(let i=0;i<26;i++){
+    const s = document.createElement('div');
+    s.className = 'spark';
+    const size = 2 + Math.random()*3;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = (Math.random()*100)+'vw';
+    s.style.top = (Math.random()*100)+'vh';
+    s.style.background = colors[Math.floor(Math.random()*colors.length)];
+    s.style.boxShadow = '0 0 6px ' + s.style.background;
+    s.style.animationDuration = (6 + Math.random()*8) + 's';
+    s.style.animationDelay = (Math.random()*6) + 's';
+    sparksWrap.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
